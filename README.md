@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧮 Math Helper
+<p align="center"><img src="docs/banner.svg" alt="Math Helper: snap a math problem, get a step-by-step solution" width="100%"></p>
 
 **Snap a photo of any math problem — get instant AI-powered solutions.**
 
@@ -21,6 +21,18 @@
 - **🧩 Practice Quizzes** — Test yourself by category and difficulty level. Track your 7-day streak.
 - **🔖 Save & Revisit** — Save scanned problems to your personal library and track stats: scans saved, problems solved, topics covered.
 - **⚙️ Settings** — Customize your experience with app preferences.
+
+---
+
+## 🔁 How it works
+
+```mermaid
+flowchart LR
+    A["📸 Photo or upload<br/>handwritten or printed"] --> B["🧠 OpenAI vision<br/>reads the problem"]
+    B --> C["🪜 Step-by-step solution<br/>+ difficulty rating"]
+    C --> D[("🔖 Saved library<br/>AsyncStorage")]
+    C --> E["🧩 Practice quizzes<br/>& 7-day streak"]
+```
 
 ---
 
