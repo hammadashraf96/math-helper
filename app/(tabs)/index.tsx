@@ -14,7 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import { Colors } from '@/constants/Colors';
-import { analyzeMathImage, AnalysisResult } from '@/services/openai';
+import { analyzeMathImage, AnalysisResult } from '@/services/mathImage';
 import MathResults from '@/components/MathResults';
 import { useSavedProblems, SavedScan } from '@/store/savedProblems';
 

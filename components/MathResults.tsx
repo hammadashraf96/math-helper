@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { Ionicons } from '@expo/vector-icons';
-import { MathProblem, AnalysisResult } from '@/services/openai';
+import { MathProblem, AnalysisResult } from '@/services/mathImage';
 import { Colors } from '@/constants/Colors';
 
 const DIFFICULTY_COLORS: Record<string, string> = {
