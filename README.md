@@ -8,7 +8,7 @@
 [![React Native](https://img.shields.io/badge/React%20Native-0.81-61DAFB?style=for-the-badge&logo=react)](https://reactnative.dev/)
 [![Expo](https://img.shields.io/badge/Expo-54-000020?style=for-the-badge&logo=expo)](https://expo.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-[![OpenAI](https://img.shields.io/badge/OpenAI-API-412991?style=for-the-badge&logo=openai)](https://openai.com/)
+[![Claude](https://img.shields.io/badge/Claude-API-D97757?style=for-the-badge&logo=anthropic)](https://platform.claude.com/)
 
 </div>
 
@@ -28,7 +28,7 @@
 
 ```mermaid
 flowchart LR
-    A["📸 Photo or upload<br/>handwritten or printed"] --> B["🧠 OpenAI vision<br/>reads the problem"]
+    A["📸 Photo or upload<br/>handwritten or printed"] --> B["🧠 Claude vision<br/>reads the problem"]
     B --> C["🪜 Step-by-step solution<br/>+ difficulty rating"]
     C --> D[("🔖 Saved library<br/>AsyncStorage")]
     C --> E["🧩 Practice quizzes<br/>& 7-day streak"]
@@ -53,7 +53,7 @@ flowchart LR
 | React Native 0.81 | Core mobile framework |
 | Expo 54 + Expo Router | App bundling & file-based navigation |
 | TypeScript | Type safety |
-| OpenAI API | AI math analysis from photos |
+| Claude API | AI math analysis from photos |
 | AsyncStorage | Persistent local storage for saved scans |
 | Expo Image Picker | Camera & gallery access |
 | Expo Vector Icons | UI icons |
@@ -66,7 +66,7 @@ flowchart LR
 
 - [Node.js](https://nodejs.org/) 18+
 - [Expo CLI](https://docs.expo.dev/get-started/installation/)
-- An [OpenAI API key](https://platform.openai.com/api-keys)
+- A Claude API key from the [Claude Console](https://platform.claude.com/)
 - Expo Go app on your phone ([iOS](https://apps.apple.com/app/expo-go/id982107779) / [Android](https://play.google.com/store/apps/details?id=host.exp.exponent))
 
 ### Installation
@@ -79,13 +79,15 @@ cd math-helper
 # 2. Install dependencies
 npm install
 
-# 3. Add your OpenAI API key
+# 3. Add your Claude API key
 # Create a .env file in the project root:
-echo "EXPO_PUBLIC_OPENAI_API_KEY=your_key_here" > .env
+echo "EXPO_PUBLIC_ANTHROPIC_API_KEY=your_key_here" > .env
 
 # 4. Start the dev server
 npm start
 ```
+
+The key is bundled into the app, so use this for personal builds only. An app you publish should call Claude through your own server.
 
 Then scan the QR code with your phone's camera (iOS) or the Expo Go app (Android).
 
@@ -119,7 +121,8 @@ math-helper/
 │   ├── MockData.ts         # Quiz & user mock data
 │   └── lessonData/         # Curriculum content by level
 ├── services/
-│   ├── openai.ts           # OpenAI image analysis
+│   ├── claude.ts           # Claude API client
+│   ├── mathImage.ts        # Photo analysis
 │   └── lessons.ts          # Lesson service helpers
 └── store/
     └── savedProblems.tsx   # AsyncStorage state for saved scans

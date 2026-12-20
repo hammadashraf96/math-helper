@@ -1,5 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { z } from 'zod';
 import { ALL_LESSONS } from '@/constants/lessonData/index';
+import { askClaude } from './claude';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -70,55 +72,41 @@ export async function getLesson(
 
 // ─── AI Generation (premium / fallback) ──────────────────────────────────────
 
-import OpenAI from 'openai';
-
-const client = new OpenAI({
-  apiKey: process.env.EXPO_PUBLIC_OPENAI_API_KEY,
-  dangerouslyAllowBrowser: true,
+const LessonSchema = z.object({
+  introduction: z.string(),
+  keyConcepts: z.array(z.string()),
+  keyFormulas: z.array(z.string()),
+  workedExamples: z.array(
+    z.object({ problem: z.string(), steps: z.array(z.string()), answer: z.string() })
+  ),
+  practiceProblems: z.array(
+    z.object({ question: z.string(), hint: z.string(), steps: z.array(z.string()), answer: z.string() })
+  ),
+  summary: z.string(),
 });
 
 async function generateLesson(
   topicTitle: string,
   courseTitle: string
 ): Promise<LessonContent> {
-  const prompt = `You are an expert math tutor. Create a comprehensive lesson.
+  const lesson = await askClaude({
+    content: `You are an expert math tutor. Create a comprehensive lesson.
 
 Topic: "${topicTitle}"
 Course: "${courseTitle}"
 
-Return ONLY valid JSON — no markdown fences — matching this exact structure:
-{
-  "topicTitle": "${topicTitle}",
-  "courseTitle": "${courseTitle}",
-  "introduction": "2-sentence overview",
-  "keyConcepts": ["Concept 1", "Concept 2", "Concept 3", "Concept 4"],
-  "keyFormulas": ["$$formula1$$", "$$formula2$$"],
-  "workedExamples": [
-    { "problem": "...", "steps": ["Step 1", "Step 2", "Step 3", "Step 4"], "answer": "..." },
-    { "problem": "...", "steps": ["Step 1", "Step 2", "Step 3"], "answer": "..." }
-  ],
-  "practiceProblems": [
-    { "question": "...", "hint": "...", "steps": ["Step 1", "Step 2", "Step 3"], "answer": "..." },
-    { "question": "...", "hint": "...", "steps": ["Step 1", "Step 2", "Step 3"], "answer": "..." },
-    { "question": "...", "hint": "...", "steps": ["Step 1", "Step 2", "Step 3", "Step 4"], "answer": "..." }
-  ],
-  "summary": "1-2 sentence key takeaway."
-}
+Include:
+- a 2-sentence introduction
+- 4 key concepts
+- the key formulas, each wrapped in $$...$$
+- 2 worked examples with 3 to 4 steps each
+- 3 practice problems, each with a hint and 3 to 4 steps
+- a 1 to 2 sentence summary with the key takeaway
 
-Rules: Use $...$ for inline math, $$...$$ for display equations. Return ONLY the JSON.`;
-
-  const response = await client.chat.completions.create({
-    model: 'gpt-4o-mini',
-    messages: [{ role: 'user', content: prompt }],
-    temperature: 0.2,
+Use $...$ for inline math and $$...$$ for display equations.`,
+    schema: LessonSchema,
+    effort: 'low',
   });
 
-  const raw = response.choices[0].message.content ?? '';
-  const cleaned = raw
-    .replace(/^```json\s*/i, '')
-    .replace(/^```\s*/i, '')
-    .replace(/\s*```$/g, '')
-    .trim();
-
-  return JSON.parse(cleaned) as LessonContent;
+  return { topicTitle, courseTitle, ...lesson };
 }
