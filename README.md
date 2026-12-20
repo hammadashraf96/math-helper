@@ -41,7 +41,7 @@ flowchart LR
 > **[👉 View the live preview here](https://hammadashraf96.github.io/math-helper/)**
 
 <div align="center">
-  <img src="https://hammadashraf96.github.io/math-helper/preview.png" alt="App Preview" width="700" />
+  <img src="img/app-dashboard.webp" alt="Dashboard" width="240" /> <img src="img/app-learn.webp" alt="Learn" width="240" /> <img src="img/app-quiz.webp" alt="Quiz" width="240" />
 </div>
 
 ---
@@ -140,3 +140,7 @@ https://hammadashraf96.github.io/math-helper/
 ## 📄 License
 
 MIT © [hammadashraf96](https://github.com/hammadashraf96)
+
+## Site design
+
+The page in `index.html` and `style.css` uses a theme adapted from Werkstatt in [Hallmark](https://github.com/Nutlope/hallmark) (MIT) and a token scale after [Astryx](https://github.com/meta/astryx) (MIT). The line drawing is [Hairline](https://github.com/lucasmarkes/hairline) (MIT, license in `vendor/`). Fonts are self-hosted (SIL Open Font License).
