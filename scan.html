@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scanning | Math Helper</title>
+  <meta name="description" content="How Math Helper goes from a photo to a worked answer." />
+  <meta name="theme-color" content="#d6cbb9" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23130f0c'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='%23f2c82b' stroke-width='4'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html">Math Helper</a>
+    <nav aria-label="Pages"><a href="screens.html">Screens</a><a href="scan.html" aria-current="page">Scanning</a><a href="courses.html">Courses</a><a href="built.html">Built with</a></nav>
+    <a class="btn btn--primary" href="https://github.com/hammadashraf96/math-helper">View on GitHub</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page container">
+    <h1 class="title">From photo to answer</h1>
+    <div class="scan-page">
+      <div data-pick="Steps">
+        <div class="step" data-name="1. Photo"><h2 class="sub">Photo</h2><p>Take one or upload it from your gallery.</p></div>
+        <div class="step" data-name="2. Read"><h2 class="sub">Read</h2><p>The OpenAI API reads every problem on the page.</p></div>
+        <div class="step" data-name="3. Solve"><h2 class="sub">Solve</h2><p>Each step says what was done and why.</p></div>
+        <div class="step" data-name="4. Keep"><h2 class="sub">Keep</h2><p>Saved scans stay on your phone and count toward your totals.</p></div>
+      </div>
+      <div class="loupe-box"><div class="figure-line" id="loupe"></div></div>
+    </div>
+    <p class="next"><a class="btn" href="courses.html">Next: Courses</a></p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="mast">Math Helper</p>
+    <p>MIT License. Built by <a href="https://github.com/hammadashraf96">hammadashraf96</a>. Line drawing by <a href="https://github.com/lucasmarkes/hairline">Hairline</a>.</p>
+    <p><a href="https://hammadashraf96.github.io/">More projects by Hammad Ashraf</a></p>
+  </div>
+</footer>
+<script src="pick.js?v=1"></script>
+<script type="module">
+  // The loupe only loads when its section is near
+  const el = document.getElementById("loupe");
+  new IntersectionObserver(async ([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    try { (await import("./vendor/hairline-loupe.js")).loupe(el, { theme: "dark", label: "A magnifying loupe on a ruled sheet. It follows the pointer." }); }
+    catch { el.remove(); }
+  }, { rootMargin: "300px" }).observe(el);
+</script>
+</body>
+</html>
