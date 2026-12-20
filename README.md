@@ -81,7 +81,7 @@ npm install
 
 # 3. Add your OpenAI API key
 # Create a .env file in the project root:
-echo "OPENAI_API_KEY=your_key_here" > .env
+echo "EXPO_PUBLIC_OPENAI_API_KEY=your_key_here" > .env
 
 # 4. Start the dev server
 npm start

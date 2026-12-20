@@ -10,7 +10,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '@/constants/Colors';
-import { USER } from '@/constants/MockData';
+import { useSavedProblems } from '@/store/savedProblems';
 
 type SettingsRowProps = {
   icon: React.ComponentProps<typeof Ionicons>['name'];
@@ -79,6 +79,11 @@ function SettingsGroup({ title, children }: { title: string; children: React.Rea
 }
 
 export default function SettingsScreen() {
+  const { scans } = useSavedProblems();
+  const problemsSolved = scans.reduce((n, scan) => n + scan.result.problems.length, 0);
+  const topicsCovered = new Set(
+    scans.flatMap((scan) => scan.result.problems.flatMap((p) => p.concepts))
+  ).size;
   const [notifications, setNotifications] = useState(true);
   const [dailyReminder, setDailyReminder] = useState(true);
   const [darkMode, setDarkMode] = useState(false);
@@ -98,25 +103,25 @@ export default function SettingsScreen() {
         {/* Profile Card */}
         <View style={styles.profileCard}>
           <View style={styles.profileAvatar}>
-            <Text style={styles.profileAvatarText}>{USER.avatar}</Text>
+            <Ionicons name="person" size={26} color={Colors.primary} />
           </View>
           <View style={styles.profileInfo}>
-            <Text style={styles.profileName}>{USER.name}</Text>
-            <Text style={styles.profileGrade}>{USER.grade}</Text>
+            <Text style={styles.profileName}>Your progress</Text>
+            <Text style={styles.profileGrade}>From your saved scans</Text>
             <View style={styles.profileStats}>
               <View style={styles.profileStatItem}>
-                <Text style={styles.profileStatValue}>{USER.problemsSolved}</Text>
+                <Text style={styles.profileStatValue}>{problemsSolved}</Text>
                 <Text style={styles.profileStatLabel}>Solved</Text>
               </View>
               <View style={styles.profileStatDivider} />
               <View style={styles.profileStatItem}>
-                <Text style={styles.profileStatValue}>{USER.streak}</Text>
-                <Text style={styles.profileStatLabel}>Streak</Text>
+                <Text style={styles.profileStatValue}>{scans.length}</Text>
+                <Text style={styles.profileStatLabel}>Scans</Text>
               </View>
               <View style={styles.profileStatDivider} />
               <View style={styles.profileStatItem}>
-                <Text style={styles.profileStatValue}>{USER.accuracy}%</Text>
-                <Text style={styles.profileStatLabel}>Accuracy</Text>
+                <Text style={styles.profileStatValue}>{topicsCovered}</Text>
+                <Text style={styles.profileStatLabel}>Topics</Text>
               </View>
             </View>
           </View>
