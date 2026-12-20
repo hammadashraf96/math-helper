@@ -8,14 +8,19 @@
   <meta name="theme-color" content="#d6cbb9" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23130f0c'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='%23f2c82b' stroke-width='4'/%3E%3C/svg%3E" />
   <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=1" />
+  <script>
+    // Links to the old one-page sections go to their own pages
+    const page = {"screens": "screens.html", "scan": "scan.html", "courses": "courses.html"}[location.hash.slice(1)];
+    if (page) location.replace(page + location.search);
+  </script>
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="container">
-    <a class="brand" href="#main">Math Helper</a>
-    <nav aria-label="Sections"><a href="#screens">Screens</a><a href="#scan">Scanning</a><a href="#courses">Courses</a></nav>
+    <a class="brand" href="index.html">Math Helper</a>
+    <nav aria-label="Pages"><a href="screens.html">Screens</a><a href="scan.html">Scanning</a><a href="courses.html">Courses</a><a href="built.html">Built with</a></nav>
     <a class="btn btn--primary" href="https://github.com/hammadashraf96/math-helper">View on GitHub</a>
   </div>
 </header>
@@ -27,58 +32,10 @@
       <p class="lead">Photograph any math problem, handwritten or printed, and get it solved step by step.</p>
       <div class="actions">
         <a class="btn btn--primary" href="https://github.com/hammadashraf96/math-helper">View on GitHub</a>
-        <a class="btn" href="#screens">See the screens</a>
+        <a class="btn" href="screens.html">See the screens</a>
       </div>
     </div>
     <div class="hero-shot"><img src="img/app-dashboard.webp" width="780" height="1560" alt="The app's dashboard: scans saved, problems solved, topics covered, and buttons to take or upload a photo" fetchpriority="high" /></div>
-  </section>
-
-  <section class="section container" id="screens">
-    <div class="head"><h2>Three places to work</h2><p class="lead">Scan what you are stuck on, learn the topic, then test yourself.</p></div>
-    <div class="screens">
-      <figure><div class="crop"><img src="img/app-dashboard.webp" width="780" height="1560" alt="Dashboard screen with Take Photo and Upload Photo" loading="lazy" /></div><figcaption class="blue"><h3>Scan</h3><p>Solutions come with working for each step and a difficulty rating. Save any of them to your own library.</p></figcaption></figure>
-      <figure><div class="crop"><img src="img/app-learn.webp" width="780" height="1560" alt="Learn screen listing courses by level" loading="lazy" /></div><figcaption class="yellow"><h3>Learn</h3><p>Browse topics by level, from Kindergarten to advanced college math.</p></figcaption></figure>
-      <figure><div class="crop"><img src="img/app-quiz.webp" width="780" height="1560" alt="Quiz screen with difficulty and category choices" loading="lazy" /></div><figcaption class="red"><h3>Quiz</h3><p>Pick a difficulty and a category, then practice.</p></figcaption></figure>
-    </div>
-  </section>
-
-  <section class="band" id="scan">
-    <div class="container scan">
-      <div class="figure-line" id="loupe"></div>
-      <div>
-        <h2>From photo to answer</h2>
-        <ol>
-          <li><h3>Photo</h3><p>Take one or upload it from your gallery.</p></li>
-          <li><h3>Read</h3><p>The OpenAI API reads every problem on the page.</p></li>
-          <li><h3>Solve</h3><p>Each step says what was done and why.</p></li>
-          <li><h3>Keep</h3><p>Saved scans stay on your phone and count toward your totals.</p></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="section container" id="courses">
-    <div class="head"><h2>30 courses on six levels</h2><p class="lead">The list inside the app, from counting to complex analysis.</p></div>
-    <div class="levels">
-      <div class="level"><p class="num-big">6</p><h3>Elementary</h3><ul><li>Kindergarten Math</li><li>1st Grade Math</li><li>2nd Grade Math</li><li>3rd Grade Math</li><li>4th Grade Math</li><li>5th Grade Math</li></ul></div>
-      <div class="level"><p class="num-big">4</p><h3>Middle school</h3><ul><li>6th Grade Math</li><li>7th Grade Math</li><li>8th Grade Math</li><li>Pre-Algebra</li></ul></div>
-      <div class="level"><p class="num-big">5</p><h3>High school</h3><ul><li>Algebra 1</li><li>Geometry</li><li>Algebra 2</li><li>Precalculus</li><li>Statistics</li></ul></div>
-      <div class="level"><p class="num-big">3</p><h3>AP and IB</h3><ul><li>AP Calculus AB</li><li>AP Calculus BC</li><li>AP Statistics</li></ul></div>
-      <div class="level"><p class="num-big">6</p><h3>College</h3><ul><li>Calculus 1</li><li>Calculus 2</li><li>Multivariable Calculus</li><li>Linear Algebra</li><li>Differential Equations</li><li>Probability &amp; Statistics</li></ul></div>
-      <div class="level"><p class="num-big">6</p><h3>Advanced</h3><ul><li>Number Theory</li><li>Combinatorics</li><li>Real Analysis</li><li>Abstract Algebra</li><li>Topology</li><li>Complex Analysis</li></ul></div>
-    </div>
-  </section>
-
-  <section class="section container built">
-    <h2>Built with</h2>
-    <table>
-      <tbody>
-        <tr><th scope="row">React Native and Expo</th><td>One codebase for iPhone and Android, with Expo Router for navigation</td></tr>
-        <tr><th scope="row">TypeScript</th><td>Type safety across the app</td></tr>
-        <tr><th scope="row">OpenAI API</th><td>Reads and solves the problems in your photo</td></tr>
-        <tr><th scope="row">AsyncStorage</th><td>Keeps saved scans on the device</td></tr>
-      </tbody>
-    </table>
   </section>
 </main>
 
@@ -89,15 +46,5 @@
     <p><a href="https://hammadashraf96.github.io/">More projects by Hammad Ashraf</a></p>
   </div>
 </footer>
-<script type="module">
-  // The loupe only loads when its section is near
-  const el = document.getElementById("loupe");
-  new IntersectionObserver(async ([e], io) => {
-    if (!e.isIntersecting) return;
-    io.disconnect();
-    try { (await import("./vendor/hairline-loupe.js")).loupe(el, { theme: "dark", label: "A magnifying loupe on a ruled sheet. It follows the pointer." }); }
-    catch { el.remove(); }
-  }, { rootMargin: "300px" }).observe(el);
-</script>
 </body>
 </html>
