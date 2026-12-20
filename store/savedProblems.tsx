@@ -8,7 +8,7 @@ import {
   ReactNode,
 } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { AnalysisResult } from '@/services/openai';
+import { AnalysisResult } from '@/services/mathImage';
 
 const STORAGE_KEY = '@math_helper_saved_scans_v1';
 

@@ -16,7 +16,7 @@ import { Colors } from '@/constants/Colors';
 import { getLesson, LessonContent, PracticeProblem } from '@/services/lessons';
 import { Topic, Course } from '@/constants/mathCurriculum';
 import { useSavedProblems } from '@/store/savedProblems';
-import { AnalysisResult } from '@/services/openai';
+import { AnalysisResult } from '@/services/mathImage';
 
 // ─── HTML Builder ─────────────────────────────────────────────────────────────
 
