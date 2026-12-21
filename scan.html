@@ -39,7 +39,7 @@
 <footer class="footer">
   <div class="container">
     <p class="mast">Math Helper</p>
-    <p>MIT License. Built by <a href="https://github.com/hammadashraf96">hammadashraf96</a>. Line drawing by <a href="https://github.com/lucasmarkes/hairline">Hairline</a>.</p>
+    <p>MIT License. Built by <a href="https://github.com/hammadashraf96">hammadashraf96</a>. Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine.</p>
     <p><a href="https://hammadashraf96.github.io/">More projects by Hammad Ashraf</a></p>
   </div>
 </footer>
@@ -50,7 +50,7 @@
   new IntersectionObserver(async ([e], io) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    try { (await import("./vendor/hairline-loupe.js")).loupe(el, { theme: "dark", label: "A magnifying loupe on a ruled sheet. It follows the pointer." }); }
+    try { (await import("./vendor/drawings-steps.js?v=1")).scanner(el, { theme: "dark", label: "A phone over a worksheet: photo, read, solve and keep, one after another." }); }
     catch { el.remove(); }
   }, { rootMargin: "300px" }).observe(el);
 </script>
