@@ -66,10 +66,14 @@ flowchart LR
 
 - [Node.js](https://nodejs.org/) 18+
 - [Expo CLI](https://docs.expo.dev/get-started/installation/)
-- A Claude API key from the [Claude Console](https://platform.claude.com/)
+- A Claude API key from the [Claude Console](https://platform.claude.com/), kept on the server, never in the app
 - Expo Go app on your phone ([iOS](https://apps.apple.com/app/expo-go/id982107779) / [Android](https://play.google.com/store/apps/details?id=host.exp.exponent))
 
 ### Installation
+
+The app never holds the Claude key. It sends each photo or lesson topic to a small server function
+(`netlify/functions/math.mts`) that holds the key, builds one of two fixed requests, caps their size
+and limits how often each address can ask.
 
 ```bash
 # 1. Clone the repository
@@ -79,15 +83,20 @@ cd math-helper
 # 2. Install dependencies
 npm install
 
-# 3. Add your Claude API key
-# Create a .env file in the project root:
-echo "EXPO_PUBLIC_ANTHROPIC_API_KEY=your_key_here" > .env
+# 3. Run the server function locally with your key (Netlify CLI)
+ANTHROPIC_API_KEY=your_key_here npx netlify dev --port 8888
 
-# 4. Start the dev server
+# 4. In another terminal, point the app at it and start the dev server
+# (on a phone, use your computer's address on the Wi-Fi instead of localhost)
+echo "EXPO_PUBLIC_API_URL=http://localhost:8888" > .env
 npm start
 ```
 
-The key is bundled into the app, so use this for personal builds only. An app you publish should call Claude through your own server.
+To publish, deploy this repository on Netlify (it reads `netlify.toml`), add `ANTHROPIC_API_KEY` under
+**Site configuration → Environment variables**, and set `EXPO_PUBLIC_API_URL` to the site's address when you build the app.
+A web build served from another address also needs that address in `ALLOWED_ORIGIN`.
+
+`npm test` bundles the function and checks its guards with the Claude API faked (no key needed).
 
 Then scan the QR code with your phone's camera (iOS) or the Expo Go app (Android).
 

@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { z } from 'zod';
 import { ALL_LESSONS } from '@/constants/lessonData/index';
-import { askClaude } from './claude';
+import { askServer } from './claude';
+import { LessonSchema } from './tasks';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -72,41 +72,10 @@ export async function getLesson(
 
 // ─── AI Generation (premium / fallback) ──────────────────────────────────────
 
-const LessonSchema = z.object({
-  introduction: z.string(),
-  keyConcepts: z.array(z.string()),
-  keyFormulas: z.array(z.string()),
-  workedExamples: z.array(
-    z.object({ problem: z.string(), steps: z.array(z.string()), answer: z.string() })
-  ),
-  practiceProblems: z.array(
-    z.object({ question: z.string(), hint: z.string(), steps: z.array(z.string()), answer: z.string() })
-  ),
-  summary: z.string(),
-});
-
 async function generateLesson(
   topicTitle: string,
   courseTitle: string
 ): Promise<LessonContent> {
-  const lesson = await askClaude({
-    content: `You are an expert math tutor. Create a comprehensive lesson.
-
-Topic: "${topicTitle}"
-Course: "${courseTitle}"
-
-Include:
-- a 2-sentence introduction
-- 4 key concepts
-- the key formulas, each wrapped in $$...$$
-- 2 worked examples with 3 to 4 steps each
-- 3 practice problems, each with a hint and 3 to 4 steps
-- a 1 to 2 sentence summary with the key takeaway
-
-Use $...$ for inline math and $$...$$ for display equations.`,
-    schema: LessonSchema,
-    effort: 'low',
-  });
-
+  const lesson = await askServer({ task: 'lesson', topicTitle, courseTitle }, LessonSchema);
   return { topicTitle, courseTitle, ...lesson };
 }

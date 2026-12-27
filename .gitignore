@@ -21,3 +21,5 @@ web-build/
 # OS
 .DS_Store
 Thumbs.db
+# Test bundle
+.test-build/
