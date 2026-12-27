@@ -1,0 +1,4 @@
+# Only the server function is deployed here; the app and its site live elsewhere (Expo, GitHub Pages)
+[build]
+  publish = "netlify/public"
+  functions = "netlify/functions"

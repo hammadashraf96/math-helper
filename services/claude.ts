@@ -1,71 +1,30 @@
-import Anthropic from '@anthropic-ai/sdk';
-import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { z } from 'zod';
+import type { TaskInput } from './tasks';
 
-const MODEL = 'claude-opus-5-5';
+// The app never holds a Claude key: it asks its own server function (netlify/functions/math.mts), which does.
+const API_URL = process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, '');
 
-const apiKey = process.env.EXPO_PUBLIC_ANTHROPIC_API_KEY;
-
-// The key is bundled into the app, so this setup is for personal builds only.
-// A published app should call Claude through a server that holds the key.
-const client = new Anthropic({
-  apiKey: apiKey ?? 'missing',
-  dangerouslyAllowBrowser: true,
-});
-
-interface AskOptions<T extends z.ZodType> {
-  system?: string;
-  content: string | Anthropic.Beta.BetaContentBlockParam[];
-  schema: T;
-  effort: 'low' | 'medium' | 'high';
-}
-
-/** Sends one request to Claude and returns a reply that matches the schema. */
-export async function askClaude<T extends z.ZodType>({
-  system,
-  content,
-  schema,
-  effort,
-}: AskOptions<T>): Promise<z.infer<T>> {
-  if (!apiKey) {
-    throw new Error('No Claude API key. Add EXPO_PUBLIC_ANTHROPIC_API_KEY to .env and restart the app.');
+/** Asks the server for one task and returns its answer, checked against the schema. */
+export async function askServer<T extends z.ZodType>(input: TaskInput, schema: T): Promise<z.infer<T>> {
+  if (!API_URL) {
+    throw new Error('No server set. Add EXPO_PUBLIC_API_URL to .env (see the README) and restart the app.');
   }
-
+  let response: Response;
   try {
-    // Not streamed: React Native's fetch can't read a streamed response.
-    const response = await client.beta.messages.create({
-      model: MODEL,
-      max_tokens: 16000,
-      // If a safety check declines the request, the API retries it on a fallback model.
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      system,
-      messages: [{ role: 'user', content }],
-      output_config: { effort, format: betaZodOutputFormat(schema) },
+    response = await fetch(`${API_URL}/.netlify/functions/math`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(input),
     });
-
-    if (response.stop_reason === 'refusal') {
-      throw new Error("Claude couldn't help with this one. Try a different photo or topic.");
-    }
-    if (response.stop_reason === 'max_tokens') {
-      throw new Error('The answer was too long to finish. Try a photo with fewer problems.');
-    }
-
-    const text = response.content.map((block) => (block.type === 'text' ? block.text : '')).join('');
-    return schema.parse(JSON.parse(text));
-  } catch (err) {
-    if (err instanceof Anthropic.AuthenticationError) {
-      throw new Error('The Claude API key was rejected. Check EXPO_PUBLIC_ANTHROPIC_API_KEY.');
-    }
-    if (err instanceof Anthropic.RateLimitError) {
-      throw new Error('Too many requests right now. Wait a moment and try again.');
-    }
-    if (err instanceof Anthropic.APIConnectionError) {
-      throw new Error("Couldn't reach Claude. Check your internet connection.");
-    }
-    if (err instanceof SyntaxError || err instanceof z.ZodError) {
-      throw new Error("Claude's answer couldn't be read. Please try again.");
-    }
-    throw err;
+  } catch {
+    throw new Error("Couldn't reach the server. Check your internet connection.");
   }
+  const data: unknown = await response.json().catch(() => null);
+  if (!response.ok) {
+    const why = (data as { error?: unknown } | null)?.error;
+    throw new Error(typeof why === 'string' ? why : 'Something went wrong. Please try again.');
+  }
+  const parsed = schema.safeParse(data);
+  if (!parsed.success) throw new Error("Claude's answer couldn't be read. Please try again.");
+  return parsed.data;
 }
