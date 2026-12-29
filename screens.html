@@ -1,47 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Screens | Math Helper</title>
-  <meta name="description" content="The scan, learn and quiz screens of the Math Helper app." />
-  <meta name="theme-color" content="#d6cbb9" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23130f0c'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='%23f2c82b' stroke-width='4'/%3E%3C/svg%3E" />
-  <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=2" />
-  <link rel="stylesheet" href="motion.css?v=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Screens: Math Helper</title>
+<meta name="description" content="The three main screens of Math Helper: scan a problem, browse 30 courses, and the quiz tab that is still being built.">
+<meta name="theme-color" content="#d5ead6">
+<meta property="og:title" content="Screens: Math Helper">
+<meta property="og:description" content="The three main screens of Math Helper: scan a problem, browse 30 courses, and the quiz tab that is still being built.">
+<meta property="og:url" content="https://hammadashraf96.github.io/math-helper/screens.html">
+<meta property="og:image" content="https://hammadashraf96.github.io/math-helper/docs/banner.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='-1 -4 41 40' xmlns='http://www.w3.org/2000/svg' width='40' height='40' aria-hidden='true'%3E%3Cpath d='M2 3h15v9H2z' fill='%23ecca94'/%3E%3Cpath d='M17 3h17v9H17z' fill='%23ffb01f'/%3E%3Cpath d='M2 17h32v9H2z' fill='%23cf3018'/%3E%3Cpath d='m2 12 3 3h32l-3-3zm0 14 3 3h32l-3-3zM34 3l3 3v9l-3-3zm0 14 3 3v9l-3-3z' fill='%23141b4d'/%3E%3C/svg%3E">
+<link rel="preload" href="site/fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <div class="container">
-    <a class="brand" href="index.html">Math Helper</a>
-    <nav aria-label="Pages"><a href="screens.html" aria-current="page">Screens</a><a href="scan.html">Scanning</a><a href="courses.html">Courses</a><a href="built.html">Built with</a></nav>
-    <a class="btn btn--primary" href="https://github.com/hammadashraf96/math-helper">View on GitHub</a>
-  </div>
-</header>
-
-<main id="main">
-  <section class="page container">
-    <h1 class="title">Three places to work</h1>
-    <p class="lead">Scan what you are stuck on, learn the topic, then test yourself.</p>
-    <div class="side" data-pick="App screens">
-      <div class="screen blue" id="scan" data-name="Scan"><div><h2 class="sub">Scan</h2><p>Solutions come with working for each step and a difficulty rating. Save any of them to your own library.</p></div><img src="img/app-dashboard.webp" width="780" height="1560" alt="Dashboard screen with Take Photo and Upload Photo" /></div>
-      <div class="screen yellow" id="learn" data-name="Learn"><div><h2 class="sub">Learn</h2><p>Browse topics by level, from Kindergarten to advanced college math.</p></div><img src="img/app-learn.webp" width="780" height="1560" alt="Learn screen listing courses by level" /></div>
-      <div class="screen red" id="quiz" data-name="Quiz"><div><h2 class="sub">Quiz</h2><p>Pick a difficulty and a category, then practice.</p></div><img src="img/app-quiz.webp" width="780" height="1560" alt="Quiz screen with difficulty and category choices" /></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 40 32" width="44" height="35" aria-hidden="true"><path d="M2 3h15v9H2z" fill="#ecca94"/><path d="M17 3h17v9H17z" fill="#ffb01f"/><path d="M2 17h32v9H2z" fill="#cf3018"/><path d="m2 12 3 3h32l-3-3zm0 14 3 3h32l-3-3zM34 3l3 3v9l-3-3zm0 14 3 3v9l-3-3z" fill="#141b4d"/></svg>Math Helper</a>
+  <nav aria-label="Pages"><a href="screens.html" aria-current="page">Screens</a><a href="scan.html">Scanning</a><a href="courses.html">Courses</a><a href="built.html">How it’s built</a></nav>
+</div></header>
+<main id="main" class="fill">
+  <div class="title wrap"><h1>Scan it, learn&nbsp;it, test yourself</h1></div>
+  <section class="pad board"><div class="wrap look">
+    <div class="tabs" role="tablist" aria-label="Screens" hidden><button type="button" role="tab" class="rod btn c5" id="t-scan" data-name="scan" aria-controls="scan" style="--n:5">Scan</button><button type="button" role="tab" class="rod btn c7" id="t-learn" data-name="learn" aria-controls="learn" style="--n:5">Learn</button><button type="button" role="tab" class="rod btn c9" id="t-quiz" data-name="quiz" aria-controls="quiz" style="--n:5">Quiz</button></div>
+    <div>
+      <section class="shot" id="scan" role="tabpanel" aria-labelledby="t-scan">
+        <img src="img/app-dashboard.webp" width="780" height="1560" alt="The first screen: two buttons, Take Photo and Upload Photo, with your recent saves under them.">
+        <div><h2>Scan what you’re stuck on</h2><p>Take a photo or pick one you already have. Every problem on the page comes back with its steps, the reason for each step, and a rating from Easy to Advanced.</p><p>Save the ones you want to see again. They’re listed on this first screen.</p><p><a href="scan.html">See how a photo becomes an answer</a></p></div>
+      </section>
+      <section class="shot" id="learn" role="tabpanel" aria-labelledby="t-learn">
+        <img src="img/app-learn.webp" width="780" height="1560" alt="The Learn screen: four middle school courses with ten topics each.">
+        <div><h2>Learn the topic behind it</h2><p>30 courses from Kindergarten to advanced college math. Open a topic and Claude writes the lesson: an introduction, the formulas, worked examples and problems to practice on.</p><p><a href="courses.html">Look through all 326 topics</a></p></div>
+      </section>
+      <section class="shot" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+        <img src="img/app-quiz.webp" width="780" height="1560" alt="The Quiz screen: pick a difficulty, then a topic such as Algebra or Geometry.">
+        <div><h2>Then test yourself</h2><p>Pick a difficulty and a topic. This tab isn’t finished: the screen is there, but the questions aren’t yet, and the scores you see on it are examples.</p></div>
+      </section>
     </div>
-    <p class="next"><a class="btn" href="scan.html">Next: Scanning</a></p>
-  </section>
+  </div></section>
 </main>
-
-<footer class="footer">
-  <div class="container">
-    <p class="mast">Math Helper</p>
-    <p>MIT License. Built by <a href="https://github.com/hammadashraf96">hammadashraf96</a>. Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine.</p>
-    <p><a href="https://hammadashraf96.github.io/">More projects by Hammad Ashraf</a></p>
-  </div>
-</footer>
-<script src="pick.js?v=1"></script>
-  <script src="motion.js?v=1" defer></script>
+<footer class="foot"><div class="wrap"><p>© 2026 Hammad Ashraf. All rights reserved: use by permission only.</p><ul><li><a href="https://hammadashraf96.github.io/#contact">Ask for permission</a></li><li><a href="https://github.com/hammadashraf96/math-helper">Code and setup</a></li><li><a href="https://hammadashraf96.github.io/">My other work</a></li></ul></div></footer>
+<script type="module" src="site/screens.js"></script>
 </body>
 </html>

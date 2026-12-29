@@ -1,52 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Math Helper: photograph a problem, see every step</title>
-  <meta name="description" content="Math Helper is an open source React Native app. Photograph a math problem and get a step-by-step solution, with lessons, quizzes and a saved library." />
-  <meta name="theme-color" content="#d6cbb9" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23130f0c'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='%23f2c82b' stroke-width='4'/%3E%3C/svg%3E" />
-  <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin />
-  <script>
-    // Links to the old one-page sections go to their own pages
-    const page = {"screens": "screens.html", "scan": "scan.html", "courses": "courses.html"}[location.hash.slice(1)];
-    if (page) location.replace(page + location.search);
-  </script>
-  <link rel="stylesheet" href="style.css?v=2" />
-  <link rel="stylesheet" href="motion.css?v=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mBMBFGj+1KzKeoO1op8WCEoxguHyIeFgCWZgGQ/uPMo='; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Math Helper: photograph a problem, see every step</title>
+<meta name="description" content="A phone app that solves a math problem from a photo and explains each step. Try an equation here, in wooden rods.">
+<meta name="theme-color" content="#d5ead6">
+<meta property="og:title" content="Math Helper: photograph a problem, see every step">
+<meta property="og:description" content="A phone app that solves a math problem from a photo and explains each step. Try an equation here, in wooden rods.">
+<meta property="og:url" content="https://hammadashraf96.github.io/math-helper/">
+<meta property="og:image" content="https://hammadashraf96.github.io/math-helper/docs/banner.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='-1 -4 41 40' xmlns='http://www.w3.org/2000/svg' width='40' height='40' aria-hidden='true'%3E%3Cpath d='M2 3h15v9H2z' fill='%23ecca94'/%3E%3Cpath d='M17 3h17v9H17z' fill='%23ffb01f'/%3E%3Cpath d='M2 17h32v9H2z' fill='%23cf3018'/%3E%3Cpath d='m2 12 3 3h32l-3-3zm0 14 3 3h32l-3-3zM34 3l3 3v9l-3-3zm0 14 3 3v9l-3-3z' fill='%23141b4d'/%3E%3C/svg%3E">
+<script>const p={"screens":"screens.html","scan":"scan.html","courses":"courses.html"}[location.hash.slice(1)];if(p)location.replace(p+location.search)</script>
+<link rel="preload" href="site/fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <div class="container">
-    <a class="brand" href="index.html">Math Helper</a>
-    <nav aria-label="Pages"><a href="screens.html">Screens</a><a href="scan.html">Scanning</a><a href="courses.html">Courses</a><a href="built.html">Built with</a></nav>
-    <a class="btn btn--primary" href="https://github.com/hammadashraf96/math-helper">View on GitHub</a>
-  </div>
-</header>
-
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 40 32" width="44" height="35" aria-hidden="true"><path d="M2 3h15v9H2z" fill="#ecca94"/><path d="M17 3h17v9H17z" fill="#ffb01f"/><path d="M2 17h32v9H2z" fill="#cf3018"/><path d="m2 12 3 3h32l-3-3zm0 14 3 3h32l-3-3zM34 3l3 3v9l-3-3zm0 14 3 3v9l-3-3z" fill="#141b4d"/></svg>Math Helper</a>
+  <nav aria-label="Pages"><a href="screens.html">Screens</a><a href="scan.html">Scanning</a><a href="courses.html">Courses</a><a href="built.html">How it’s built</a></nav>
+</div></header>
 <main id="main">
-  <section class="hero container">
-    <div class="hero-text">
-      <h1>Snap a problem, see every step</h1>
-      <p class="lead">Photograph any math problem, handwritten or printed, and get it solved step by step.</p>
-      <div class="actions">
-        <a class="btn btn--primary" href="https://github.com/hammadashraf96/math-helper">View on GitHub</a>
-        <a class="btn" href="screens.html">See the screens</a>
-      </div>
+  <section class="intro wrap">
+    <div><h1>Snap a problem, see every step</h1></div>
+    <div>
+      <p class="lead">Math Helper is a phone app. Photograph a math problem, handwritten or printed, and get it worked out step by step.</p>
+      <div class="btns"><a class="rod btn c10" href="https://github.com/hammadashraf96/math-helper#-getting-started">Set it up</a><a class="rod btn" href="screens.html">See the app</a></div>
+      <p class="small">It isn’t in the app stores: you run it from source. Use is by permission, so <a href="https://hammadashraf96.github.io/#contact">tell me who you are</a> first.</p>
     </div>
-    <div class="hero-shot"><img src="img/app-dashboard.webp" width="780" height="1560" alt="The app's dashboard: scans saved, problems solved, topics covered, and buttons to take or upload a photo" fetchpriority="high" /></div>
   </section>
+  <section class="pad" aria-label="Solve an equation with rods">
+    <div class="wrap two"><div>
+      <form class="ask" id="form" data-js hidden>
+        <div><label for="eq">Try your own equation</label><input class="field" id="eq" name="eq" value="3x + 7 = 22" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="trouble"></div>
+        <button class="rod btn c5">Solve</button><button type="button" class="rod btn" id="other">Another example</button>
+        <p class="trouble" id="trouble" role="alert"></p>
+      </form>
+      <p class="now" id="now" aria-hidden="true"><span class="m">3<i>x</i> + 7 = 22</span></p>
+      <div class="tray" id="tray" data-js hidden aria-hidden="true"></div>
+      <noscript><p class="lead">Take 7 from both sides: <span class="m">3<i>x</i> = 15</span>. Share both sides into 3 equal parts: <span class="m"><i>x</i> = 5</span>.</p><br></noscript>
+      <div class="doing" data-js hidden>
+        <div role="status"><p class="say" id="say"></p><p class="why" id="why"></p></div>
+        <div class="btns"><button type="button" class="rod btn wee" id="back">Back</button><button type="button" class="rod btn wee c5" id="next">Next step</button><button type="button" class="rod btn wee" id="play">Play</button><p class="count" id="count" style="flex-basis:100%"></p></div>
+      </div></div>
+      <ol class="work" id="work" aria-label="The working so far" data-js hidden></ol>
+    </div>
+  </section>
+  <section class="asks"><div class="wrap">
+    <h2>Before you set it up</h2>
+    <div>
+      <details open><summary>Can it get a problem wrong?</summary><p>Yes. Claude reads the photo and writes the solution, and it can misread handwriting or slip in a step. That’s why you see all the working, so check it.</p></details>
+      <details><summary>What does it cost?</summary><p>The app is free. Claude is not: you use your own Anthropic key, and Anthropic bills you for each photo it solves.</p></details>
+      <details><summary>Where do my photos go?</summary><p>To your own small server, which passes them to Claude with your key. Scans you save stay on your phone. <a href="built.html">See the whole route</a></p></details>
+      <details><summary>Which phones does it run on?</summary><p>iPhone and Android, from the same code. While you’re developing, it opens in the free Expo Go app.</p></details>
+    </div>
+  </div></section>
 </main>
-
-<footer class="footer">
-  <div class="container">
-    <p class="mast">Math Helper</p>
-    <p>MIT License. Built by <a href="https://github.com/hammadashraf96">hammadashraf96</a>. Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine.</p>
-    <p><a href="https://hammadashraf96.github.io/">More projects by Hammad Ashraf</a></p>
-  </div>
-</footer>
-  <script src="motion.js?v=1" defer></script>
+<footer class="foot"><div class="wrap"><p>© 2026 Hammad Ashraf. All rights reserved: use by permission only.</p><ul><li><a href="https://hammadashraf96.github.io/#contact">Ask for permission</a></li><li><a href="https://github.com/hammadashraf96/math-helper">Code and setup</a></li><li><a href="https://hammadashraf96.github.io/">My other work</a></li></ul></div></footer>
+<script type="module" src="site/home.js"></script>
 </body>
 </html>

@@ -1,60 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scanning | Math Helper</title>
-  <meta name="description" content="How Math Helper goes from a photo to a worked answer." />
-  <meta name="theme-color" content="#d6cbb9" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23130f0c'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='%23f2c82b' stroke-width='4'/%3E%3C/svg%3E" />
-  <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=2" />
-  <link rel="stylesheet" href="motion.css?v=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Scanning: Math Helper</title>
+<meta name="description" content="What happens to a photo in Math Helper: it is read, solved step by step, and kept on your phone. Write an equation here and watch the same thing happen.">
+<meta name="theme-color" content="#d5ead6">
+<meta property="og:title" content="Scanning: Math Helper">
+<meta property="og:description" content="What happens to a photo in Math Helper: it is read, solved step by step, and kept on your phone. Write an equation here and watch the same thing happen.">
+<meta property="og:url" content="https://hammadashraf96.github.io/math-helper/scan.html">
+<meta property="og:image" content="https://hammadashraf96.github.io/math-helper/docs/banner.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='-1 -4 41 40' xmlns='http://www.w3.org/2000/svg' width='40' height='40' aria-hidden='true'%3E%3Cpath d='M2 3h15v9H2z' fill='%23ecca94'/%3E%3Cpath d='M17 3h17v9H17z' fill='%23ffb01f'/%3E%3Cpath d='M2 17h32v9H2z' fill='%23cf3018'/%3E%3Cpath d='m2 12 3 3h32l-3-3zm0 14 3 3h32l-3-3zM34 3l3 3v9l-3-3zm0 14 3 3v9l-3-3z' fill='%23141b4d'/%3E%3C/svg%3E">
+<link rel="preload" href="site/fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <div class="container">
-    <a class="brand" href="index.html">Math Helper</a>
-    <nav aria-label="Pages"><a href="screens.html">Screens</a><a href="scan.html" aria-current="page">Scanning</a><a href="courses.html">Courses</a><a href="built.html">Built with</a></nav>
-    <a class="btn btn--primary" href="https://github.com/hammadashraf96/math-helper">View on GitHub</a>
-  </div>
-</header>
-
-<main id="main">
-  <section class="page container">
-    <h1 class="title">From photo to answer</h1>
-    <div class="scan-page">
-      <div data-pick="Steps">
-        <div class="step" data-name="1. Photo"><h2 class="sub">Photo</h2><p>Take one or upload it from your gallery.</p></div>
-        <div class="step" data-name="2. Read"><h2 class="sub">Read</h2><p>The Claude API reads every problem on the page.</p></div>
-        <div class="step" data-name="3. Solve"><h2 class="sub">Solve</h2><p>Each step says what was done and why.</p></div>
-        <div class="step" data-name="4. Keep"><h2 class="sub">Keep</h2><p>Saved scans stay on your phone and count toward your totals.</p></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 40 32" width="44" height="35" aria-hidden="true"><path d="M2 3h15v9H2z" fill="#ecca94"/><path d="M17 3h17v9H17z" fill="#ffb01f"/><path d="M2 17h32v9H2z" fill="#cf3018"/><path d="m2 12 3 3h32l-3-3zm0 14 3 3h32l-3-3zM34 3l3 3v9l-3-3zm0 14 3 3v9l-3-3z" fill="#141b4d"/></svg>Math Helper</a>
+  <nav aria-label="Pages"><a href="screens.html">Screens</a><a href="scan.html" aria-current="page">Scanning</a><a href="courses.html">Courses</a><a href="built.html">How it’s built</a></nav>
+</div></header>
+<main id="main" class="fill">
+  <div class="title wrap"><h1>From photo to answer</h1><p class="lead">In the app you photograph the page and Claude reads and solves everything on it. Here you can write an equation with your finger or mouse and see the same four steps.</p></div>
+  <section class="pad board"><div class="wrap">
+    <ol class="stages" id="stages"><li class="rod c5">Photo</li><li class="rod c2">Read</li><li class="rod c9">Solve</li><li class="rod c7">Keep</li></ol>
+    <noscript><p class="lead">Photo: take one or upload it from your gallery. Read: Claude reads every problem on the page. Solve: each step says what was done and why. Keep: saved scans stay on your phone and count toward your totals.</p></noscript>
+    <div class="desk" data-js hidden>
+      <div>
+        <div class="paper"><canvas id="ink" role="img" aria-label="Paper to write on. You can also type the equation below."></canvas><p class="hint" id="hint">Write an equation here, such as 3x + 7 = 22</p></div>
+        <div class="btns"><button type="button" class="rod btn wee c5" id="sample">Watch it write one</button><button type="button" class="rod btn wee" id="undo">Undo</button><button type="button" class="rod btn wee" id="clear">Clear</button></div>
+        <div class="tiles" id="tiles" role="group" aria-label="What was read"></div>
+        <p class="small" id="tilehelp" hidden>Read wrong? Press a block to try the next best reading.</p>
+        <form class="typeform" id="typeform"><label for="typed">Or type it</label><input class="field" id="typed" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
       </div>
-      <div class="loupe-box"><div class="figure-line" id="loupe"></div></div>
+      <div>
+        <div class="sheet"><p class="said" id="said" role="status"></p><ol class="steps" id="steps"></ol><p class="answer" id="answer"></p><div class="btns"><button type="button" class="rod btn wee c7" id="keep" disabled>Save it</button></div></div>
+        <section class="kept" aria-label="Saved"><h2>Saved <small id="tally"></small></h2><p id="empty">Nothing yet. In the app, saved scans stay on your phone. These stay in this browser.</p><ul id="shelf"></ul></section>
+      </div>
     </div>
-    <p class="next"><a class="btn" href="courses.html">Next: Courses</a></p>
-  </section>
+    <p class="small" data-js hidden style="margin-top:34px;max-width:46em">The reader on this page is a small one I trained for it: digits, x, plus, minus, equals and brackets, on one line. It runs in your browser and nothing you write is sent anywhere. The app uses Claude, which reads any kind of math.</p>
+  </div></section>
 </main>
-
-<footer class="footer">
-  <div class="container">
-    <p class="mast">Math Helper</p>
-    <p>MIT License. Built by <a href="https://github.com/hammadashraf96">hammadashraf96</a>. Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine.</p>
-    <p><a href="https://hammadashraf96.github.io/">More projects by Hammad Ashraf</a></p>
-  </div>
-</footer>
-<script src="pick.js?v=1"></script>
-<script type="module">
-  // The loupe only loads when its section is near
-  const el = document.getElementById("loupe");
-  new IntersectionObserver(async ([e], io) => {
-    if (!e.isIntersecting) return;
-    io.disconnect();
-    try { (await import("./vendor/drawings-steps.js?v=2")).scanner(el, { theme: "dark", label: "A phone over a worksheet: photo, read, solve and keep, one after another." }); }
-    catch { el.remove(); }
-  }, { rootMargin: "300px" }).observe(el);
-</script>
-  <script src="motion.js?v=1" defer></script>
+<footer class="foot"><div class="wrap"><p>© 2026 Hammad Ashraf. All rights reserved: use by permission only.</p><ul><li><a href="https://hammadashraf96.github.io/#contact">Ask for permission</a></li><li><a href="https://github.com/hammadashraf96/math-helper">Code and setup</a></li><li><a href="https://hammadashraf96.github.io/">My other work</a></li></ul></div></footer>
+<script type="module" src="site/scan.js"></script>
 </body>
 </html>

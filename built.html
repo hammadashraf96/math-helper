@@ -1,47 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Built with | Math Helper</title>
-  <meta name="description" content="The tools Math Helper is built with." />
-  <meta name="theme-color" content="#d6cbb9" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23130f0c'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='%23f2c82b' stroke-width='4'/%3E%3C/svg%3E" />
-  <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=2" />
-  <link rel="stylesheet" href="motion.css?v=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>How it’s built: Math Helper</title>
+<meta name="description" content="The route a photo takes in Math Helper: from the phone to your own server, to Claude, and back. The key never leaves your server.">
+<meta name="theme-color" content="#d5ead6">
+<meta property="og:title" content="How it’s built: Math Helper">
+<meta property="og:description" content="The route a photo takes in Math Helper: from the phone to your own server, to Claude, and back. The key never leaves your server.">
+<meta property="og:url" content="https://hammadashraf96.github.io/math-helper/built.html">
+<meta property="og:image" content="https://hammadashraf96.github.io/math-helper/docs/banner.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='-1 -4 41 40' xmlns='http://www.w3.org/2000/svg' width='40' height='40' aria-hidden='true'%3E%3Cpath d='M2 3h15v9H2z' fill='%23ecca94'/%3E%3Cpath d='M17 3h17v9H17z' fill='%23ffb01f'/%3E%3Cpath d='M2 17h32v9H2z' fill='%23cf3018'/%3E%3Cpath d='m2 12 3 3h32l-3-3zm0 14 3 3h32l-3-3zM34 3l3 3v9l-3-3zm0 14 3 3v9l-3-3z' fill='%23141b4d'/%3E%3C/svg%3E">
+<link rel="preload" href="site/fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <div class="container">
-    <a class="brand" href="index.html">Math Helper</a>
-    <nav aria-label="Pages"><a href="screens.html">Screens</a><a href="scan.html">Scanning</a><a href="courses.html">Courses</a><a href="built.html" aria-current="page">Built with</a></nav>
-    <a class="btn btn--primary" href="https://github.com/hammadashraf96/math-helper">View on GitHub</a>
-  </div>
-</header>
-
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 40 32" width="44" height="35" aria-hidden="true"><path d="M2 3h15v9H2z" fill="#ecca94"/><path d="M17 3h17v9H17z" fill="#ffb01f"/><path d="M2 17h32v9H2z" fill="#cf3018"/><path d="m2 12 3 3h32l-3-3zm0 14 3 3h32l-3-3zM34 3l3 3v9l-3-3zm0 14 3 3v9l-3-3z" fill="#141b4d"/></svg>Math Helper</a>
+  <nav aria-label="Pages"><a href="screens.html">Screens</a><a href="scan.html">Scanning</a><a href="courses.html">Courses</a><a href="built.html" aria-current="page">How it’s built</a></nav>
+</div></header>
 <main id="main">
-  <section class="page container">
-    <h1 class="title">Built with</h1>
-    <div class="side" data-pick="Tools">
-      <div class="step" data-name="React Native and Expo"><h2 class="sub">React Native and Expo</h2><p>One codebase for iPhone and Android, with Expo Router for navigation</p></div>
-      <div class="step" data-name="TypeScript"><h2 class="sub">TypeScript</h2><p>Type safety across the app</p></div>
-      <div class="step" data-name="Claude API"><h2 class="sub">Claude API</h2><p>Reads and solves the problems in your photo</p></div>
-      <div class="step" data-name="AsyncStorage"><h2 class="sub">AsyncStorage</h2><p>Keeps saved scans on the device</p></div>
+  <div class="title wrap"><h1>Your key never touches the phone</h1><p class="lead">The app talks only to a small server that you own. The server holds the Claude key and allows two things: solve a photo, or write a lesson.</p></div>
+  <section class="pad board"><div class="wrap">
+    <div class="btns" data-js hidden style="margin-bottom:22px"><button type="button" class="rod btn wee" data-send="ok" aria-pressed="false">Send a photo</button><button type="button" class="rod btn wee" data-send="big" aria-pressed="false">Too big a photo</button><button type="button" class="rod btn wee" data-send="many" aria-pressed="false">Too many photos</button><button type="button" class="rod btn wee" data-send="bad" aria-pressed="false">A broken answer</button></div>
+    <div class="route" id="route"><div class="rod c5" id="parcel" aria-hidden="true"><span>Photo</span></div>
+      <ol><li class="stop" data-stop="phone"><h2>Phone</h2><p>Takes the photo, shows the steps and keeps what you save.</p></li><li class="stop" data-stop="server"><h2>Your server</h2><p>One function on Netlify. It holds the key and checks what goes in and out.</p></li><li class="stop" data-stop="claude"><h2>Claude</h2><p>Reads the page, solves each problem and explains every step.</p></li></ol>
     </div>
-    <p class="next"><a class="btn btn--primary" href="https://github.com/hammadashraf96/math-helper">View on GitHub</a></p>
-  </section>
+    <ol class="log" id="log" role="log" aria-label="What happens" data-js hidden></ol>
+  </div></section>
+  <section class="parts"><div class="wrap">
+    <h2>What it’s made with</h2>
+    <dl><div><dt>React Native and Expo</dt><dd>One codebase for iPhone and Android, with Expo Router for moving between screens.</dd></div><div><dt>TypeScript</dt><dd>The app and the server share one description of an answer, so both check for the same parts.</dd></div><div><dt>Claude API</dt><dd>Reads the photos, solves the problems and writes the lessons.</dd></div><div><dt>AsyncStorage</dt><dd>Keeps saved scans on the phone. There are no accounts.</dd></div><div><dt>KaTeX</dt><dd>Draws fractions, roots and integrals properly in the app.</dd></div></dl>
+  </div></section>
 </main>
-
-<footer class="footer">
-  <div class="container">
-    <p class="mast">Math Helper</p>
-    <p>MIT License. Built by <a href="https://github.com/hammadashraf96">hammadashraf96</a>. Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine.</p>
-    <p><a href="https://hammadashraf96.github.io/">More projects by Hammad Ashraf</a></p>
-  </div>
-</footer>
-<script src="pick.js?v=1"></script>
-  <script src="motion.js?v=1" defer></script>
+<footer class="foot"><div class="wrap"><p>© 2026 Hammad Ashraf. All rights reserved: use by permission only.</p><ul><li><a href="https://hammadashraf96.github.io/#contact">Ask for permission</a></li><li><a href="https://github.com/hammadashraf96/math-helper">Code and setup</a></li><li><a href="https://hammadashraf96.github.io/">My other work</a></li></ul></div></footer>
+<script type="module" src="site/built.js"></script>
 </body>
 </html>

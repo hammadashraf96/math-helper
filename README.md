@@ -1,6 +1,6 @@
 <div align="center">
 
-<p align="center"><img src="docs/banner.svg" alt="Math Helper: snap a math problem, get a step-by-step solution" width="100%"></p>
+<p align="center"><img src="docs/banner.webp" alt="Math Helper: snap a math problem, get a step-by-step solution" width="100%"></p>
 
 **Snap a photo of any math problem — get instant AI-powered solutions.**
 
@@ -18,7 +18,7 @@
 
 - **📸 Scan & Solve** — Take a photo or upload any math problem (handwritten or printed). AI returns step-by-step solutions with difficulty ratings (Easy / Medium / Hard / Advanced).
 - **📚 Structured Lessons** — Browse a full curriculum from Elementary to Advanced college math — Algebra, Geometry, Calculus, Statistics, Trigonometry, and more.
-- **🧩 Practice Quizzes** — Test yourself by category and difficulty level. Track your 7-day streak.
+- **🧩 Practice Quizzes (in progress)** — The screen for picking a category and a difficulty is there. The questions aren't yet, and the scores and streak on it are examples.
 - **🔖 Save & Revisit** — Save scanned problems to your personal library and track stats: scans saved, problems solved, topics covered.
 - **⚙️ Settings** — Customize your experience with app preferences.
 
@@ -31,7 +31,6 @@ flowchart LR
     A["📸 Photo or upload<br/>handwritten or printed"] --> B["🧠 Claude vision<br/>reads the problem"]
     B --> C["🪜 Step-by-step solution<br/>+ difficulty rating"]
     C --> D[("🔖 Saved library<br/>AsyncStorage")]
-    C --> E["🧩 Practice quizzes<br/>& 7-day streak"]
 ```
 
 ---
@@ -64,6 +63,7 @@ flowchart LR
 
 ### Prerequisites
 
+- My permission: [tell me who you are](https://hammadashraf96.github.io/#contact) and what you want to use it for
 - [Node.js](https://nodejs.org/) 18+
 - [Expo CLI](https://docs.expo.dev/get-started/installation/)
 - A Claude API key from the [Claude Console](https://platform.claude.com/), kept on the server, never in the app
@@ -97,6 +97,7 @@ To publish, deploy this repository on Netlify (it reads `netlify.toml`), add `AN
 A web build served from another address also needs that address in `ALLOWED_ORIGIN`.
 
 `npm test` bundles the function and checks its guards with the Claude API faked (no key needed).
+`node --test test/solve.test.mjs test/layout.test.mjs test/read.test.mjs` checks the website's solver, rods and handwriting reader.
 
 Then scan the QR code with your phone's camera (iOS) or the Expo Go app (Android).
 
@@ -133,8 +134,9 @@ math-helper/
 │   ├── claude.ts           # Claude API client
 │   ├── mathImage.ts        # Photo analysis
 │   └── lessons.ts          # Lesson service helpers
-└── store/
-    └── savedProblems.tsx   # AsyncStorage state for saved scans
+├── store/
+│   └── savedProblems.tsx   # AsyncStorage state for saved scans
+└── *.html, site/           # The website
 ```
 
 ---
@@ -151,12 +153,15 @@ https://hammadashraf96.github.io/math-helper/
 
 ## 📄 License
 
-MIT © [hammadashraf96](https://github.com/hammadashraf96)
+© 2026 Hammad Ashraf. All rights reserved. Use is by permission only: see [LICENSE](LICENSE), and
+[ask here](https://hammadashraf96.github.io/#contact). Copies released earlier under the MIT License stay under it.
 
-## Site design
+## Credits
 
-The page in `index.html` and `style.css` uses a theme adapted from Werkstatt in [Hallmark](https://github.com/Nutlope/hallmark) (MIT) and a token scale after [Astryx](https://github.com/meta/astryx) (MIT). The line drawing is this site's own, drawn on the engine of [Hairline](https://github.com/lucasmarkes/hairline) (MIT, license in `vendor/`); see Drawings below. Fonts are self-hosted (SIL Open Font License).
+The website (the `.html` pages and `site/`) is my own design, drawings and code: the painted rods, the equation
+solver, the animation and the handwriting reader. It uses these, under their own licenses:
 
-## Drawings
+- Fonts: [National Park](https://fonts.google.com/specimen/National+Park) and [STIX Two Text](https://fonts.google.com/specimen/STIX+Two+Text), both SIL Open Font License (texts in `site/fonts/`)
+- The reader learned its digits from the [MNIST](https://en.wikipedia.org/wiki/MNIST_database) collection of handwritten digits (LeCun, Cortes and Burges). The x, the signs and the brackets were learned from strokes made for this project
 
-The line drawings in `vendor/drawings-steps.js` were made for this site. They are not covered by this repository's license: (c) 2026 Hammad Ashraf, all rights reserved. They are drawn on the core of [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques, which is MIT licensed (see `vendor/hairline.LICENSE`).
+The app is built with React Native, Expo, KaTeX and the Claude API; the full list is in `package.json`.
