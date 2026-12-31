@@ -63,7 +63,6 @@ flowchart LR
 
 ### Prerequisites
 
-- My permission: [tell me who you are](https://hammadashraf96.github.io/#contact) and what you want to use it for
 - [Node.js](https://nodejs.org/) 18+
 - [Expo CLI](https://docs.expo.dev/get-started/installation/)
 - A Claude API key from the [Claude Console](https://platform.claude.com/), kept on the server, never in the app
@@ -153,8 +152,7 @@ https://hammadashraf96.github.io/math-helper/
 
 ## 📄 License
 
-© 2026 Hammad Ashraf. All rights reserved. Use is by permission only: see [LICENSE](LICENSE), and
-[ask here](https://hammadashraf96.github.io/#contact). Copies released earlier under the MIT License stay under it.
+© 2026 Hammad Ashraf. Free for a person or freelancer (paid work included), a company of 3 people or fewer, and a nonprofit. A company of 4 or more needs a license: $25 a month for each person who uses it, no minimum. [Write to buy one](https://hammadashraf96.github.io/#contact). The full terms are in [LICENSE](LICENSE). Copies released earlier under the MIT License stay under it.
 
 ## Credits
 
